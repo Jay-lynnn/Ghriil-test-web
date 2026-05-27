@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ghriil — Bistro · Coffee · Cheers</title>
+  <meta name="description" content="Ghriil — Bistro, Coffee & Cheers. Thoughtfully crafted food, coffee to carry your day, and beers to close the night. Lihat menu, download PDF, dan reservasi via WhatsApp." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #f5e8d8;
+      color: #2a1a13;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    :root {
+      --bg: #f5e8d8;
+      --surface: #fffaf2;
+      --surface-2: #ede0cc;
+      --ink: #2a1a13;
+      --ink-soft: #4a342a;
+      --brown: #6b3410;
+      --brown-dark: #4a230b;
+      --tan: #c89968;
+      --muted: #8a7561;
+      --border: #d9c4a8;
+    }
+
+    .container { width: min(1180px, 92%); margin: 0 auto; }
+
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; line-height: 1.15; color: var(--ink); }
+    h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 800; letter-spacing: -.5px; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; }
+    h3 { font-size: 1.35rem; font-weight: 700; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: .55rem;
+      padding: .9rem 1.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: .95rem;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform .15s ease, background .2s ease, color .2s ease, border-color .2s ease;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-primary {
+      background: var(--brown);
+      color: #fff7ea;
+      box-shadow: 0 6px 18px rgba(107,52,16,.25);
+    }
+    .btn-primary:hover { transform: translateY(-2px); background: var(--brown-dark); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--brown);
+    }
+    .btn-ghost:hover { background: var(--brown); color: #fff7ea; }
+
+    /* ===== NAVBAR ===== */
+    header.nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(245,232,216,.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 0;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      font-style: italic;
+    }
+    .logo span { color: var(--brown); }
+    nav ul { display: flex; gap: 1.8rem; list-style: none; align-items: center; }
+    nav a {
+      font-size: .95rem; font-weight: 500; color: var(--ink-soft);
+      transition: color .15s ease;
+    }
+    nav a:hover { color: var(--brown); }
+    .nav-toggle { display: none; background: none; border: 0; color: var(--ink); font-size: 1.6rem; cursor: pointer; }
+
+    @media (max-width: 760px) {
+      nav ul { display: none; position: absolute; top: 100%; left: 0; right: 0;
+        background: var(--surface); flex-direction: column; padding: 1rem 5%;
+        border-bottom: 1px solid var(--border); }
+      nav.open ul { display: flex; }
+      .nav-toggle { display: block; }
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      padding: 4rem 0 5rem;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(600px 300px at 90% 10%, rgba(200,153,104,.25), transparent 60%),
+        radial-gradient(500px 250px at 10% 90%, rgba(107,52,16,.10), transparent 60%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      display: grid; grid-template-columns: 1.05fr .95fr; gap: 3.5rem; align-items: center;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .4rem 1rem;
+      background: var(--brown);
+      color: #fff7ea;
+      border-radius: 999px;
+      font-size: .75rem; font-weight: 600; letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em {
+      font-style: italic; font-weight: 400; color: var(--brown);
+    }
+    .hero p.lead {
+      color: var(--ink-soft);
+      font-size: 1.1rem;
+      margin: 1.4rem 0 2.2rem;
+      max-width: 540px;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-photo {
+      aspect-ratio: 4/5;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(42,26,19,.25);
+      position: relative;
+      background: var(--surface-2);
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-photo::after {
+      content: '';
+      position: absolute; inset: auto -8% -8% auto;
+      width: 180px; height: 180px;
+      background: var(--tan);
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: .55;
+      z-index: -1;
+    }
+
+    @media (max-width: 880px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-photo { max-width: 440px; margin: 0 auto; }
+    }
+
+    /* ===== SECTION HEAD ===== */
+    section { padding: 5rem 0; }
+    .section-head { text-align: center; margin-bottom: 3rem; }
+    .section-head .eyebrow {
+      color: var(--brown); font-weight: 600; font-size: .8rem;
+      letter-spacing: 4px; text-transform: uppercase;
+    }
+    .section-head h2 { margin-top: .6rem; }
+    .section-head h2 em { font-style: italic; color: var(--brown); font-weight: 400; }
+    .section-head p { color: var(--muted); margin-top: .8rem; max-width: 580px; margin-inline: auto; }
+
+    /* ===== ABOUT ===== */
+    #about { background: var(--surface); }
+    .about-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .feature-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px); border-color: var(--brown);
+      box-shadow: 0 14px 30px rgba(42,26,19,.08);
+    }
+    .feature-card .ico {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: var(--brown);
+      color: #fff7ea;
+      display: grid; place-items: center;
+      font-size: 1.5rem; margin-bottom: 1.2rem;
+    }
+    .feature-card h3 { margin-bottom: .5rem; }
+    .feature-card p { color: var(--ink-soft); font-size: .95rem; }
+    @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
+
+    /* ===== SIGNATURE ===== */
+    .signature {
+      padding: 5rem 0;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--surface-2) 100%);
+    }
+    .signature-card {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(42,26,19,.10);
+    }
+    .signature-img {
+      border-radius: 16px; overflow: hidden; aspect-ratio: 1/1;
+      box-shadow: 0 14px 40px rgba(42,26,19,.15);
+    }
+    .signature-img img { width: 100%; height: 100%; object-fit: cover; }
+    .signature-info .badge {
+      display: inline-block;
+      background: var(--brown);
+      color: #fff7ea;
+      padding: .35rem .9rem; border-radius: 999px;
+      font-size: .72rem; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .signature-info h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: .8rem; }
+    .signature-info .price {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; color: var(--brown); font-weight: 700;
+      margin: 1rem 0;
+    }
+    .signature-info p { color: var(--ink-soft); margin-bottom: 1.5rem; }
+    @media (max-width: 880px) {
+      .signature-card { grid-template-columns: 1fr; padding: 1.2rem; }
+    }
+
+    /* ===== MENU ===== */
+    #menu { background: var(--surface); }
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.8rem;
+    }
+    .menu-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .menu-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 40px rgba(42,26,19,.12);
+    }
+    .menu-img {
+      aspect-ratio: 1/1;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+    .menu-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+    .menu-card:hover .menu-img img { transform: scale(1.06); }
+    .menu-body { padding: 1.3rem 1.4rem 1.5rem; }
+    .menu-body .row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+      margin-bottom: .5rem;
+    }
+    .menu-body h3 { font-size: 1.2rem; }
+    .menu-body .price {
+      color: var(--brown); font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+    }
+    .menu-body p { color: var(--ink-soft); font-size: .9rem; }
+
+    .menu-cta {
+      text-align: center; margin-top: 3rem;
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    }
+
+    /* ===== CONTACT ===== */
+    #contact { background: var(--bg); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+    }
+    .info-list { list-style: none; display: grid; gap: 1.3rem; }
+    .info-list li { display: flex; gap: 1rem; align-items: flex-start; }
+    .info-list .ico {
+      width: 44px; height: 44px; flex-shrink: 0;
+      border-radius: 12px; background: var(--brown); color: #fff7ea;
+      display: grid; place-items: center; font-size: 1.2rem;
+    }
+    .info-list strong { display: block; margin-bottom: .15rem; color: var(--ink); }
+    .info-list span { color: var(--ink-soft); font-size: .95rem; }
+
+    .wa-card {
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      border-radius: 22px;
+      padding: 2.5rem;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 18px 40px rgba(18,140,126,.22);
+    }
+    .wa-card .big-ico { font-size: 3rem; margin-bottom: 1rem; }
+    .wa-card h3 { font-size: 1.6rem; margin-bottom: .5rem; color: #fff; font-family: 'Playfair Display', serif; }
+    .wa-card p { opacity: .92; margin-bottom: 1.5rem; }
+    .wa-card .btn { background: #fff; color: #128C7E; }
+
+    @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--brown-dark);
+      color: #f1e1c8;
+      padding: 3rem 0 1.5rem;
+    }
+    footer .logo { color: #fff7ea; }
+    footer .logo span { color: var(--tan); }
+    .foot-grid {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .foot-col h4 { color: #fff7ea; margin-bottom: .8rem; font-size: 1.05rem; font-family: 'Playfair Display', serif; }
+    .foot-col a, .foot-col p { color: #d6c4a3; font-size: .9rem; display: block; margin-bottom: .35rem; }
+    .foot-col a:hover { color: var(--tan); }
+    .copy { border-top: 1px solid rgba(255,247,234,.15); padding-top: 1.5rem; color: #b8a584;
+      font-size: .85rem; text-align: center; }
+    .admin-link { color: #b8a584 !important; font-size: .85rem !important; }
+
+    /* ===== Floating WA ===== */
+    .wa-float {
+      position: fixed; bottom: 24px; right: 24px;
+      width: 60px; height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      box-shadow: 0 10px 30px rgba(37,211,102,.4);
+      z-index: 100;
+      font-size: 1.8rem;
+      transition: transform .2s ease;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo">Gh<span>riil</span></a>
+      <nav id="primary-nav">
+        <button class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('primary-nav').classList.toggle('open')">☰</button>
+        <ul>
+          <li><a href="#about">Tentang</a></li>
+          <li><a href="#signature">Signature</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#contact">Kontak</a></li>
+          <li><a href="https://wa.me/628123456789?text=Halo%20Ghriil,%20saya%20ingin%20reservasi" target="_blank" rel="noopener" class="btn btn-primary" style="padding:.55rem 1.2rem; font-size:.85rem;">Reservasi</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-tag">☕ Bistro · Coffee · Cheers</span>
+        <h1>Thoughtfully crafted <em>food</em>,<br/>coffee, &amp; <em>cheers</em>.</h1>
+        <p class="lead">Selamat datang di <strong>Ghriil</strong> — bistro modern dengan sentuhan rempah Makassar. Hidangan panggang yang dimasak perlahan, kopi untuk menemani harimu, dan bir dingin untuk menutup malam.</p>
+        <div class="hero-actions">
+          <a href="#signature" class="btn btn-primary">Lihat Menu Andalan →</a>
+          <a href="menu.pdf" download class="btn btn-ghost">⬇ Download Menu PDF</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="team-ghriil.jpg" alt="Tim Ghriil" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Kenapa Ghriil</div>
+        <h2>Lebih dari sekadar <em>tempat makan</em></h2>
+        <p>Kami menggabungkan teknik panggang tradisional dengan sentuhan modern — menyajikan hidangan, kopi, dan momen yang tak terlupakan.</p>
+      </div>
+      <div class="about-grid">
+        <div class="feature-card">
+          <div class="ico">🔥</div>
+          <h3>Signature Bakar</h3>
+          <p>Dimasak perlahan hingga 12 jam dalam panggangan tertutup, kaya rempah Makassar.</p>
+        </div>
+        <div class="feature-card">
+          <div class="ico">☕</div>
+          <h3>Crafted Coffee</h3>
+          <p>Dari Iced Café Latte, Hazelnut Silk, hingga Americano racikan signature, kopi pilihan untuk menemani harimu.</p>
+        </div>
+        <div class="feature-card">
+          <div class="ico">🍺</div>
+          <h3>Cold Beers & Cheers</h3>
+          <p>Anker, Heineken, Guinness Stout, hingga Draft Beer, bir dingin pilihan untuk menutup malam bersama teman.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE: NASI BRISKET -->
+  <section id="signature" class="signature">
+    <div class="container">
+      <div class="signature-card">
+        <div class="signature-img">
+          <img src="nasi-brisket.jpg" alt="Nasi Brisket Sayur Ubi — signature Ghriil" loading="lazy" />
+        </div>
+        <div class="signature-info">
+          <span class="badge">★ Menu Terkenal</span>
+          <h2>Nasi Brisket<br/><em>Sayur Ubi</em></h2>
+          <p>Brisket asap berbumbu rempah dengan rasa gurih, sedikit manis, dan hint pedas yang ringan dengan aroma smoky yang khas — dipadukan dengan tumis daun ubi dan bunga pepaya yang lembut, disajikan bersama nasi putih hangat.</p>
+          <div class="price">Rp 45.000</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU GRID -->
+  <section id="menu">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Menu Pilihan</div>
+        <h2>Favorit <em>pelanggan</em></h2>
+        <p>Beberapa hidangan pilihan kami. Download menu lengkap untuk melihat semua hidangan, kopi, dan minuman berat.</p>
+      </div>
+
+      <div class="menu-grid">
+        <article class="menu-card">
+          <div class="menu-img"><img src="bebek-kuning.jpg" alt="Bebek Kuning Kacang Kenari" loading="lazy" /></div>
+          <div class="menu-body">
+            <div class="row"><h3>Bebek Kuning Kacang Kenari</h3><span class="price">95K</span></div>
+            <p>Dipanggang perlahan 5 jam dalam panggangan tertutup hingga empuk, dengan bumbu kuning kaya rempah dan saus kacang kenari creamy yang hangat aromatik.</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-img"><img src="tuna-sambal-matah.jpg" alt="Tuna Sambal Matah" loading="lazy" /></div>
+          <div class="menu-body">
+            <div class="row"><h3>Tuna Sambal Matah</h3><span class="price">55K</span></div>
+            <p>Tuna asap smoky gurih, pedas berani dengan sentuhan citrus segar dari sambal matah, bawang merah & serai harum.</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-img"><img src="udang-bakar.jpg" alt="Udang Bakar Saus Kemangi" loading="lazy" /></div>
+          <div class="menu-body">
+            <div class="row"><h3>Udang Bakar Saus Kemangi</h3><span class="price">120K</span></div>
+            <p>Tiger prawn pilihan dibakar hingga harum, dipadukan saus kemangi aromatik yang gurih segar dan pedas yang cukup terasa.</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-img"><img src="bakso-ghriil.jpg" alt="Bakso Daging Ghriil" loading="lazy" /></div>
+          <div class="menu-body">
+            <div class="row"><h3>Bakso Daging Ghriil</h3><span class="price">145K</span></div>
+            <p>Bakso daging wagyu fresh dibuat saat order (±40 menit penyajian). Disajikan dengan kuah gravy kental gurih, hangat rempah, berisi wortel & bawang bombay.</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-img"><img src="pesto-ijo.jpg" alt="Pesto Ijo Roti Panggang" loading="lazy" /></div>
+          <div class="menu-body">
+            <div class="row"><h3>Pesto Ijo Roti Panggang</h3><span class="price">55K</span></div>
+            <p>Beef brisket juicy, pesto ijo aromatik kemangi, lelehan mozzarella di dalam sourdough renyah — disajikan dengan Ghriil Signature Sauce & french fries.</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-img"><img src="nasi-ayam.jpg" alt="Nasi Ayam Barbekiu" loading="lazy" /></div>
+          <div class="menu-body">
+            <div class="row"><h3>Nasi Ayam Barbekiu</h3><span class="price">35K</span></div>
+            <p>Ayam suwir dimasak dengan saus barbeque spesial bercita rasa manis gurih, smoky, dan pedas. Dipadukan sayur daun ubi & nasi putih hangat.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="menu-cta">
+        <a href="menu.pdf" download class="btn btn-primary">⬇ Download Menu Lengkap (PDF)</a>
+        <a href="#contact" class="btn btn-ghost">Tanya menu lain →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container contact-grid">
+      <div>
+        <div style="color:var(--brown); font-weight:600; font-size:.8rem; letter-spacing:4px; text-transform:uppercase;">Kunjungi Kami</div>
+        <h2 style="margin:.6rem 0 1.5rem;">Ghriil siap <em>menyambut Anda</em></h2>
+        <ul class="info-list">
+          <li>
+            <div class="ico">📍</div>
+            <div>
+              <strong>Alamat</strong>
+              <span>Jl. Chairil Anwar No. 8</span>
+            </div>
+          </li>
+          <li>
+            <div class="ico">🕐</div>
+            <div>
+              <strong>Jam Buka</strong>
+              <span>Setiap hari · 10.00 – 24.00 WIB</span>
+            </div>
+          </li>
+          <li>
+            <div class="ico">📞</div>
+            <div>
+              <strong>Telepon</strong>
+              <span>+62 812-3456-789</span>
+            </div>
+          </li>
+          <li>
+            <div class="ico">✉️</div>
+            <div>
+              <strong>Email</strong>
+              <span><a href="mailto:ghriilsay@gmail.com" style="color:var(--brown);">ghriilsay@gmail.com</a></span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="wa-card">
+        <div class="big-ico">💬</div>
+        <h3>Reservasi Cepat via WhatsApp</h3>
+        <p>Chat langsung untuk pesan tempat, tanya menu, atau pemesanan grup.</p>
+        <a href="https://wa.me/628123456789?text=Halo%20Ghriil,%20saya%20ingin%20reservasi" target="_blank" rel="noopener" class="btn">Chat Sekarang →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-col" style="flex: 1 1 280px;">
+          <div class="logo">Gh<span>riil</span></div>
+          <p style="margin-top:.7rem; max-width:300px;">Bistro · Coffee · Cheers — thoughtfully crafted food, coffee to carry your day, and beers to close the night.</p>
+        </div>
+        <div class="foot-col">
+          <h4>Jelajahi</h4>
+          <a href="#about">Tentang Kami</a>
+          <a href="#signature">Signature</a>
+          <a href="#menu">Menu</a>
+          <a href="#contact">Kontak</a>
+        </div>
+        <div class="foot-col">
+          <h4>Ikuti Kami</h4>
+          <a href="#" target="_blank">Instagram</a>
+          <a href="#" target="_blank">TikTok</a>
+          <a href="#" target="_blank">Google Maps</a>
+        </div>
+        <div class="foot-col">
+          <h4>Karyawan</h4>
+          <a href="absensi.html" class="admin-link">→ Portal Absensi</a>
+        </div>
+      </div>
+      <div class="copy">© 2026 Ghriil. All rights reserved. · Bistro · Coffee · Cheers</div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a class="wa-float" href="https://wa.me/628123456789?text=Halo%20Ghriil" target="_blank" rel="noopener" aria-label="Chat WhatsApp">💬</a>
+
+</body>
+</html>
